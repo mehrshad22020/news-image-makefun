@@ -77,13 +77,22 @@ def chip(draw, cx, cy, s):
 
 
 def candle(draw, cx, top, h):
-    """Small memorial candle pictogram."""
-    w = 16
-    draw.polygon(
-        [(cx, top), (cx - 7, top + 16), (cx + 7, top + 16)], fill=(212, 160, 38)
-    )
-    draw.rectangle([cx - w, top + 20, cx + w, top + h], fill=(250, 246, 236),
-                   outline=NAVY, width=2)
+    """Larger memorial candle with a visible flame and a black mourning
+    ribbon sash across the body."""
+    w = 22
+    # teardrop flame: gold outer, orange core
+    draw.polygon([(cx, top), (cx - 9, top + 14), (cx + 9, top + 14)],
+                 fill=(212, 160, 38))
+    draw.ellipse([cx - 9, top + 8, cx + 9, top + 26], fill=(212, 160, 38))
+    draw.ellipse([cx - 4, top + 14, cx + 4, top + 25], fill=(230, 126, 34))
+    # candle body
+    draw.rectangle([cx - w, top + 30, cx + w, top + h], fill=(250, 246, 236),
+                   outline=NAVY, width=3)
+    # black mourning band: one clean diagonal sash across the body
+    mid = top + 30 + (h - 30) // 2
+    draw.polygon([(cx - w, mid + 2), (cx + w, mid + 12),
+                  (cx + w, mid + 22), (cx - w, mid + 12)], fill=(24, 24, 22))
+    # base
     draw.rectangle([cx - w - 6, top + h, cx + w + 6, top + h + 5], fill=NAVY)
 
 
@@ -139,7 +148,7 @@ def story_card(draw, box, band, kicker, headline, body, source, pic=None):
     y = y0 + 46
     y = para(draw, (x0 + 14, y), headline, font(SERIF, 26), text_w, leading=1.12)
     y += 4
-    y = para(draw, (x0 + 14, y), body, font(SANS, 16), text_w, leading=1.25)
+    y = para(draw, (x0 + 14, y), body, font(SANS, 18), text_w, leading=1.25)
     draw.text((x0 + 14, y1 - 26), source, font=font(SANS, 14), fill=MUTED)
     if pic is not None:
         pic(draw, x1 - 52, y0 + 52)
@@ -199,17 +208,17 @@ def main():
     story_card(
         d, (34, y_top, 34 + cw, y_top + ch), NAVY, "UKRAINE  •  KYIV",
         "KYIV MARKS A DAY OF MOURNING",
-        "The capital mourns the victims of this week's Russian strikes, after "
-        "a missile hit an Obolon shopping centre, killing four.",
+        "The capital mourns four killed when a missile hit an Obolon "
+        "shopping centre.",
         "Source: Reuters",
-        pic=lambda dr, x, y: candle(dr, x, y, 58),
+        pic=lambda dr, x, y: candle(dr, x, y, 80),
     )
     story_card(
         d, (34 + cw + gap, y_top, W - 34, y_top + ch), (46, 110, 62),
         "CLIMATE  •  RECORD HEAT",
         "EL NIÑO PEAKS AS CANADA DROPS 2030 GOAL",
-        "Record El Niño brings the hottest November ever, past 2.05°C above "
-        "pre-industrial levels, as Canada drops its 2030 goal.",
+        "Hottest November ever, past 2.05°C above pre-industrial; Canada "
+        "drops its 2030 goal.",
         "Sources: WMO, Copernicus, AP",
         pic=lambda dr, x, y: sun_thermo(dr, x, y),
     )
@@ -217,8 +226,8 @@ def main():
         d, (34, y_top + ch + gap, 34 + cw, y_top + 2 * ch + gap), (198, 110, 24),
         "INDIA  •  NEW DELHI",
         "INDIA PASSES 33% WOMEN'S QUOTA",
-        "Parliament reserves a third of seats for women and expands the Lok "
-        "Sabha to 850 seats, aiming for the 2029 election.",
+        "Parliament reserves a third of seats for women; the Lok Sabha grows "
+        "to 850 seats.",
         "Source: The Hindu BusinessLine",
         pic=lambda dr, x, y: ballot(dr, x, y),
     )
@@ -226,8 +235,8 @@ def main():
         d, (34 + cw + gap, y_top + ch + gap, W - 34, y_top + 2 * ch + gap),
         (18, 110, 96), "NEPAL  •  KATHMANDU",
         "NEPAL'S FLOOD TOLL RISES TO 5,366",
-        "Kathmandu declares 3,915 people missing since August's glacial "
-        "floods dead — its worst disaster since the 2015 earthquake.",
+        "Kathmandu declares 3,915 missing since August's floods dead — worst "
+        "since 2015.",
         "Sources: AFP, BBC, CNN",
         pic=lambda dr, x, y: mountains(dr, x, y),
     )
